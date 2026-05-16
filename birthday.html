@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counting down for Tusliiiii 🌸</title>
+
+    <!-- Google Fonts for elegant typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Confetti Library for the grand reveal -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --rose-gold: #b76e79;
+            --soft-pink: #fde8ed;
+            --deep-pink: #8c3b4a;
+            --gold: #d4af37;
+        }
+
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            overflow: hidden;
+            color: var(--deep-pink);
+        }
+
+        /* Animated Background Gradient */
+        .bg-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(-45deg, #fce3ec, #f5d1de, #f8c8d4, #f2b8c6);
+            background-size: 400% 400%;
+            animation: gradientBG 10s ease infinite;
+            z-index: -1;
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Glassmorphism Container */
+        .container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 8px 32px 0 rgba(183, 110, 121, 0.2);
+            max-width: 600px;
+            width: 90%;
+            transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: var(--deep-pink);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            font-weight: 300;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            color: var(--rose-gold);
+        }
+
+        /* Countdown Styles */
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .time-box {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 15px;
+            border-radius: 15px;
+            min-width: 70px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--rose-gold);
+        }
+
+        .time-box p {
+            margin: 0;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* Birthday Content Styles (Initially Hidden) */
+        #birthday-content {
+            display: none;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin: 20px 0;
+            font-weight: 300;
+        }
+
+        .sign-off {
+            margin-top: 30px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--rose-gold);
+        }
+
+        .age {
+            font-size: 5rem;
+            font-weight: 600;
+            background: -webkit-linear-gradient(45deg, var(--rose-gold), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+            line-height: 1;
+            padding-bottom: 10px;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            bottom: -100px;
+            background-color: var(--rose-gold);
+            width: 20px;
+            height: 20px;
+            transform: rotate(-45deg);
+            animation: float 6s ease-in infinite;
+            opacity: 0.3;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: var(--rose-gold);
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart::after {
+            top: 0;
+            left: 10px;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(-45deg) scale(1);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: translateY(-100vh) rotate(-45deg) scale(1.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-animation"></div>
+
+    <!-- Decorative Floating Hearts -->
+    <div class="heart" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="heart" style="left: 30%; animation-delay: 2s;"></div>
+    <div class="heart" style="left: 60%; animation-delay: 1s;"></div>
+    <div class="heart" style="left: 80%; animation-delay: 3s;"></div>
+
+    <div class="container">
+
+        <!-- COUNTDOWN SCREEN -->
+        <div id="countdown-content" class="glass-card">
+            <h2>Something Special Is Coming</h2>
+            <h1>Tusliiiii </h1>
+            <p style="letter-spacing: 1px; color: #b76e79;">Counting down to your big day...</p>
+
+            <div class="timer">
+                <div class="time-box"><span id="days">00</span>
+                    <p>Days</p>
+                </div>
+                <div class="time-box"><span id="hours">00</span>
+                    <p>Hours</p>
+                </div>
+                <div class="time-box"><span id="minutes">00</span>
+                    <p>Mins</p>
+                </div>
+                <div class="time-box"><span id="seconds">00</span>
+                    <p>Secs</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- BIRTHDAY SCREEN -->
+        <div id="birthday-content" class="glass-card">
+            <h2 style="margin-bottom: 10px;">Happy Birthday</h2>
+            <div class="age">19</div>
+            <h1>Tusliiiii</h1>
+
+            <p class="message">
+                Happiest birthday tusliiiii😊❤️
+                You’re actually too cool for no reason 😭
+                Your vibe, your movie obsession, your random talks — everything is just nice to be around.
+                Hope this year gives you lots of happy moments and zero stress.
+                Stay the same always. 🥺🌸
+            </p>
+
+            <div class="sign-off">With love, Kusuma</div>
+        </div>
+
+    </div>
+
+    <script>
+        // Set the target date: May 9th, 2026 at Midnight (00:00:00)
+        const targetDate = new Date("May 17, 2026 00:00:00").getTime();
+
+        const countdownCard = document.getElementById("countdown-content");
+        const birthdayCard = document.getElementById("birthday-content");
+
+        // Grand Confetti Function
+        function triggerGrandConfetti() {
+            var duration = 10 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function () {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 }, colors: ['#b76e79', '#f8c8d4', '#d4af37', '#ffffff'] }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 }, colors: ['#b76e79', '#f8c8d4', '#d4af37', '#ffffff'] }));
+            }, 250);
+        }
+
+        // Update timer every second
+        const timer = setInterval(function () {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                // IT IS BIRTHDAY TIME!
+                clearInterval(timer);
+
+                // Transition effects
+                countdownCard.style.opacity = "0";
+                countdownCard.style.transform = "scale(0.9)";
+
+                setTimeout(() => {
+                    countdownCard.style.display = "none";
+                    birthdayCard.style.display = "block";
+
+                    // Trigger reflow to apply transition
+                    void birthdayCard.offsetWidth;
+
+                    birthdayCard.style.opacity = "1";
+                    birthdayCard.style.transform = "scale(1)";
+
+                    triggerGrandConfetti();
+                }, 1000); // Wait for countdown to fade out
+
+            } else {
+                // Calculate time
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                // Update DOM
+                document.getElementById("days").innerText = days.toString().padStart(2, '0');
+                document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+                document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+                document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+            }
+        }, 1000);
+    </script>
+</body>
+
+</html>
